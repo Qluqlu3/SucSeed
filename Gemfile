@@ -5,7 +5,7 @@ ruby '3.3.11'
 
 # Rails 7.2 は 2026-08-09 にサポート終了(EOL)したため 8.1 系へ移行。
 # 8.1 は Ruby >= 3.2 を要求する(本アプリは 3.3.11)。
-gem 'rails', '~> 8.1', '>= 8.1.3.1'
+gem 'rails', '~> 8.1'
 # Use mysql as the database for Active Record
 gem 'mysql2', '>= 0.5.0', '< 0.6.0'
 # Use Puma as the app server
