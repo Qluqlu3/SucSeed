@@ -92,7 +92,7 @@ GEM
     bindex (0.8.1)
     binding_of_caller (2.0.0)
       debug_inspector (>= 1.2.0)
-    bootsnap (1.26.0)
+    bootsnap (1.27.1)
       msgpack (~> 1.5)
     brakeman (8.0.6)
       racc
@@ -134,6 +134,7 @@ GEM
     erb (6.0.7)
     erubi (1.13.1)
     eventmachine (1.2.7)
+    ffi (1.17.4)
     ffi (1.17.4-x86_64-darwin)
     ffi (1.17.4-x86_64-linux-gnu)
     formatador (1.2.3)
@@ -195,10 +196,11 @@ GEM
     mini_magick (5.4.0)
       logger
     mini_mime (1.1.5)
+    mini_portile2 (2.8.9)
     minitest (6.0.6)
       drb (~> 2.0)
       prism (~> 1.5)
-    msgpack (1.8.4)
+    msgpack (1.8.8)
     multi_json (1.21.1)
     mysql2 (0.5.7)
       bigdecimal
@@ -213,6 +215,9 @@ GEM
     net-smtp (0.5.1)
       net-protocol
     nio4r (2.7.5)
+    nokogiri (1.19.4)
+      mini_portile2 (~> 2.8.2)
+      racc (~> 1.4)
     nokogiri (1.19.4-x86_64-darwin)
       racc (~> 1.4)
     nokogiri (1.19.4-x86_64-linux-gnu)
