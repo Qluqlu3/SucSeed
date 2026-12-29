@@ -356,6 +356,16 @@ React 版の 500 画面を出したいなら `rescue_from StandardError` か `co
 - 管理者トップが手書きで複製していたサイドメニューを `AdminSideMenu` に置き換えた
 - テスト 360 件 → 364 件
 
+### 2026-12　フロントのツールを Rust 製に置き換え
+
+- JS のバンドルを esbuild から Rolldown へ。npm パッケージは `vendor` チャンクに分ける。既定のままだと
+  遅延チャンクが `./application.js` を import し、本番（Propshaft がダイジェストを付ける）で 404 になる。
+  同じことが起きたらビルドが失敗する検査を `rolldown.config.mjs` に入れた
+- git フックを husky + lint-staged から prek へ（`prek.toml`）
+- Docker の pnpm を 9 から 12（Rust 製）へ上げ、`packageManager` で CI・Docker・ホストのバージョンを揃えた
+- 置き換えていないもの: `tsc`（Rust 製の代替が無い）、RuboCop（rbcop・nitrocop はまだ実績が少ない）、
+  Brakeman・bundler-audit、foreman、Tailwind の CLI（中核の Oxide と Lightning CSS は Rust 製）
+
 ### 2026-11　Next.js 移行の土台（段階 0-1〜0-3）
 
 - `web/`（Next 16.4.2）を追加し、未移行の画面と `/api/*` を `rewrites` で Rails に中継

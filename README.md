@@ -10,9 +10,10 @@ Ruby on Rails 7.2 / MySQL 8.0 で構築。Docker で簡単にローカル起動�
 | バックエンド | Ruby 3.3.0 / Rails 7.2 |
 | フロントエンド | React 19 / TypeScript 5 |
 | CSS | Tailwind CSS v4 |
-| JS バンドラー | esbuild（jsbundling-rails 経由） |
-| JS パッケージ管理 | pnpm 11 |
-| 静的解析 | Biome（Linter + Formatter） |
+| JS バンドラー | Rolldown（jsbundling-rails 経由。設定は [rolldown.config.mjs](rolldown.config.mjs)）/ `web/` は Turbopack |
+| JS パッケージ管理 | pnpm 12（バージョンは `package.json` の `packageManager`） |
+| 静的解析 | Biome（Linter + Formatter）/ RuboCop |
+| git フック | prek（設定は [prek.toml](prek.toml)） |
 | DB | MySQL 8.0 |
 | 環境 | Docker / Docker Compose |
 
@@ -109,7 +110,7 @@ docker compose run --rm web rails db:create db:migrate
 
 ```
 frontend/
-├── application.ts          # esbuild エントリーポイント
+├── application.ts          # Rolldown エントリーポイント
 ├── pages.ts                # 画面 id とページコンポーネントの登録表
 ├── components/
 │   ├── mountPage.tsx       # 全ページ共通のマウントロジック
@@ -168,10 +169,26 @@ pnpm run format     # フォーマットのみ適用
 
 Biome の設定は [biome.json](biome.json) を参照してください。
 
+### git フック
+
+`pnpm install` すると [prek](https://prek.j178.dev/) のフックが登録されます（CI とコンテナ内では登録しない）。
+
+- **pre-commit**: ステージしたファイルに Biome・RuboCop の自動修正をかけ、直した分も同じコミットに含める。
+  `git commit -a` や `git commit -- <パス>` のときは含めずに止まるので、`git add` してからコミットし直す
+- **pre-push**: `tsc` の型チェックと Rails のテスト（テスト用 DB に繋がらなければスキップ）
+
+```sh
+pnpm exec prek run --all-files                         # pre-commit のフックを全ファイルに
+pnpm exec prek run --all-files --hook-stage pre-push   # pre-push のフック
+```
+
+husky を使っていた頃のクローンでは、一度だけ `git config --unset core.hooksPath` を実行してから
+`pnpm install` してください。
+
 ### JS / CSS を手動ビルドする場合
 
 ```sh
-pnpm run build       # JS（esbuild）
+pnpm run build       # JS（Rolldown）
 pnpm run build:css   # CSS（Tailwind）
 ```
 
