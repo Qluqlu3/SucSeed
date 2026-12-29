@@ -5,8 +5,8 @@
   "devDependencies": {
     "@biomejs/biome": "^2.4.7",
     "@j178/prek": "^0.6.2",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "rolldown": "^1.6.0",
     "typescript": "^5.9.3"
   },
@@ -26,8 +26,8 @@
     "@sucseed/ui": "workspace:*",
     "@tailwindcss/cli": "^4.2.1",
     "lucide-react": "^1.22.0",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tailwindcss": "^4.2.1"
   }
 }
