@@ -101,7 +101,7 @@ services:
       web:
         condition: service_started
 
-  # ── esbuild watch（JS/TSX）──────────────────────────────
+  # ── Rolldown watch（JS/TSX）─────────────────────────────
   # frontend/ 以下の JS/TSX ファイルを監視して app/assets/builds/application.js へ再バンドル
   # （Linux 用の node_modules は deps サービスが揃える）
   js:

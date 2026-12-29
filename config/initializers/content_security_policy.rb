@@ -4,7 +4,7 @@
 # For further information see the following documentation
 # https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy
 
-# アプリはesbuildが出力する同一オリジンのバンドルのみを読み込み、外部CDNやインラインscript/styleは使わない
+# アプリはRolldownが出力する同一オリジンのバンドルのみを読み込み、外部CDNやインラインscript/styleは使わない
 # （フロントはReactのCSSOM経由のstyleなのでstyle-src :selfで問題ない）。
 # 例外はSentry(frontend/spa/sentry.ts)のエラーレポート送信先のみ。
 Rails.application.config.content_security_policy do |policy|

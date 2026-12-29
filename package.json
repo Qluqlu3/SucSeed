@@ -1,35 +1,24 @@
 {
   "name": "SucSeed",
   "private": true,
+  "packageManager": "pnpm@12.26.0",
   "devDependencies": {
     "@biomejs/biome": "^2.4.7",
+    "@j178/prek": "^0.6.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "esbuild": "^0.28.1",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.0.7",
+    "rolldown": "^1.6.0",
     "typescript": "^5.9.3"
   },
-  "lint-staged": {
-    "{frontend,web,packages}/**/*.{ts,tsx}": [
-      "biome check --write"
-    ],
-    "**/*.rb": [
-      "bundle exec rubocop -a --force-exclusion"
-    ],
-    "Gemfile.lock": [
-      "bin/check_lockfile_platforms"
-    ]
-  },
   "scripts": {
-    "build": "esbuild frontend/application.ts --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets --loader:.tsx=tsx --loader:.ts=ts --loader:.png=file --loader:.jpg=file --asset-names=[name]-[hash].digested --splitting --chunk-names=[name]-[hash].digested",
-    "build:watch": "pnpm build --watch=forever",
+    "build": "rolldown -c",
+    "build:watch": "rolldown -c --watch",
     "build:css": "tailwindcss -i ./frontend/styles/tailwind.css -o ./app/assets/builds/tailwind.css --minify",
     "build:css:watch": "tailwindcss -i ./frontend/styles/tailwind.css -o ./app/assets/builds/tailwind.css --watch=always",
     "lint": "biome check frontend/ web/ packages/",
     "lint:fix": "biome check --write frontend/ web/ packages/",
     "format": "biome format --write frontend/",
-    "prepare": "husky"
+    "prepare": "[ -n \"$CI\" ] || [ ! -e .git ] || prek install"
   },
   "dependencies": {
     "@sentry/react": "^10.62.0",
@@ -40,13 +29,5 @@
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "tailwindcss": "^4.2.1"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@biomejs/biome",
-      "@parcel/watcher",
-      "@tailwindcss/cli",
-      "esbuild"
-    ]
   }
 }

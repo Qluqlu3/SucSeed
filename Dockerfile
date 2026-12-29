@@ -19,13 +19,13 @@ RUN apt-get update -qq && \
   imagemagick && \
   rm -rf /var/lib/apt/lists/*
 
-# Node.js 22 LTS（pnpm 11 が node:sqlite を必要とするため Node 22+ が必須）
+# Node.js 22 LTS（Next.js・Rolldown・Tailwind CLI の実行に使う）
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
   apt-get install -y --no-install-recommends nodejs && \
   rm -rf /var/lib/apt/lists/*
 
-# pnpm v9（lockfileVersion 9.0 対応、Node 22 で動作。pnpm 11 は Docker 非対話環境でのビルドスクリプト実行に問題あり）
-RUN npm install -g pnpm@9
+# pnpm 12（Rust 製）。バージョンは package.json の packageManager と揃える
+RUN npm install -g pnpm@12.26.0
 
 # コンテナ内の作業ディレクトリを /app に固定
 WORKDIR /app

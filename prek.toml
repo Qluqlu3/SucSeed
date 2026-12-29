@@ -1,0 +1,55 @@
+# git フックの設定（prek）。`pnpm install` の prepare が .git/hooks に登録する。
+# 手動で全ファイルに流すとき: pnpm exec prek run --all-files
+default_install_hook_types = ["pre-commit", "pre-push"]
+default_stages = ["pre-commit"]
+
+[[repos]]
+repo = "local"
+
+# 自動修正した分は stage_fixed で同じコミットに含める。
+# Ruby を呼ぶフックは bin/with_rbenv を通す（理由は同ファイルのコメント）。
+[[repos.hooks]]
+id = "biome"
+name = "Biome"
+language = "system"
+entry = "pnpm exec biome check --write"
+files = { glob = "{frontend,web,packages}/**/*.{ts,tsx}" }
+stage_fixed = true
+
+[[repos.hooks]]
+id = "rubocop"
+name = "RuboCop"
+language = "system"
+entry = "bin/with_rbenv bundle exec rubocop -a --force-exclusion"
+files = { glob = "**/*.rb" }
+# RuboCop は自分で並列化するので、prek 側では分割しない
+require_serial = true
+stage_fixed = true
+
+[[repos.hooks]]
+id = "lockfile-platforms"
+name = "Gemfile.lock の PLATFORMS"
+language = "system"
+entry = "bin/with_rbenv bin/check_lockfile_platforms"
+files = { glob = "Gemfile.lock" }
+pass_filenames = false
+
+[[repos.hooks]]
+id = "tsc"
+name = "TypeScript の型チェック"
+language = "system"
+entry = "pnpm exec tsc --noEmit"
+stages = ["pre-push"]
+always_run = true
+pass_filenames = false
+
+[[repos.hooks]]
+id = "rails-test"
+name = "Rails のテスト"
+language = "system"
+entry = "bin/with_rbenv bin/pre_push_test"
+stages = ["pre-push"]
+always_run = true
+pass_filenames = false
+# DB に繋がらずスキップしたことが分かるように、成功時も出力を見せる
+verbose = true

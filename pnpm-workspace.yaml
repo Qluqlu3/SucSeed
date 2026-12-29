@@ -1,4 +1,4 @@
-# packages フィールド: pnpm 9 のワークスペース必須フィールド
+# packages: ワークスペースに含めるパッケージ
 #   '.'   = Rails に同梱している既存のフロント（frontend/）
 #   'web' = 移行先の Next.js アプリ
 #   'packages/*' = 両方から使う共有パッケージ（packages/api = /api/v1 の型とクライアント、
@@ -8,7 +8,11 @@ packages:
   - 'web'
   - 'packages/*'
 
-# allowBuilds: pnpm 11 のビルドスクリプト承認設定（pnpm 9 は無視する）
+# allowBuilds: インストール時にビルドスクリプトの実行を許すパッケージ
 allowBuilds:
   '@parcel/watcher': true
-  esbuild: true
+
+# 実行中の pnpm が package.json の packageManager と違っても、自動で切り替えない。
+# 切り替えを有効にすると lockfile に pnpm 自身の記録が必要になり、Volta 経由（切り替え無効）の
+# ホストで作った lockfile が CI・Docker の --frozen-lockfile で落ちる。
+pmOnFail: ignore

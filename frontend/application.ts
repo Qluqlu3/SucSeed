@@ -1,6 +1,6 @@
 // frontend/application.ts
 //
-// esbuild のエントリーポイント。
+// Rolldown のエントリーポイント（設定は rolldown.config.mjs）。
 // ここで import したものが app/assets/builds/application.js にバンドルされ
 // layouts/application.html.erb の javascript_include_tag で読み込まれる。
 //
